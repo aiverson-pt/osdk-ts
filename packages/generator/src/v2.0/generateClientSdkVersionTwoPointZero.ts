@@ -20,6 +20,7 @@ import type { MinimalFs } from "../MinimalFs.js";
 import { sanitizeMetadata } from "../shared/sanitizeMetadata.js";
 import { verifyOutDir } from "../util/verifyOutDir.js";
 import type { WireOntologyDefinition } from "../WireOntologyDefinition.js";
+import { generateOntologyJson } from "./generateOntologyJson.js";
 import { generateOntologyMetadataFile } from "./generateMetadata.js";
 import { generatePerActionDataFiles } from "./generatePerActionDataFiles.js";
 import { generatePerInterfaceDataFiles } from "./generatePerInterfaceDataFiles.js";
@@ -68,6 +69,7 @@ export async function generateClientSdkVersionTwoPointZero(
   };
 
   await generateRootIndexTsFile(ctx);
+  await generateOntologyJson(ctx);
   await generateOntologyMetadataFile(ctx, userAgent);
   await generatePerObjectDataFiles(ctx);
   await generatePerInterfaceDataFiles(ctx);
