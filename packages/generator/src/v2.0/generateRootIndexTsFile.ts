@@ -42,6 +42,7 @@ export async function generateRootIndexTsFile(
       }} from "./ontology/queries${importExt}";
         export * as $Queries from "./ontology/queries${importExt}";
         export { $osdkMetadata } from "./OntologyMetadata${importExt}";
+        export { $ontologyDefinition } from "./ontology.json${importExt}";
         ${
         ontologyApiNamespace == null
           ? `export { $ontologyRid } from "./OntologyMetadata${importExt}";`
